@@ -73,13 +73,13 @@ class MyModel {
 	public static function getBlueprint() {
 		return [
 			"some_value",
-			"other_models",
+			"otherModel",
 			["data", [
 				"ref_to_other" => "OtherModel",
 			]],
 		];	}
 	
-	public function other_models() {
+	public function otherModel() {
 		return $this->hasOne("OtherModel");	}
 
 	...}
