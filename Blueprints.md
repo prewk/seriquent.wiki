@@ -108,7 +108,7 @@ Use dot notation:
 public static function getBlueprint() {
 	return [
 		"some_value",
-		"other_models",
+		"otherModel",
 		["data", [
 			"foo.bar.ref_to_other" => "OtherModel",
 		]],
@@ -140,7 +140,7 @@ Use a combined dot and regexp notation:
 public static function getBlueprint() {
 	return [
 		"some_value",
-		"other_models",
+		"otherModels",
 		["data", [
 			"/other_ids\\.\\d+/" => "OtherModel",		]],
 	];}
@@ -183,6 +183,9 @@ Use a _switch_-like array syntax:
 public static function getBlueprint() {
 	return [
 		"type",
+		"firstType",
+		"secondType",
+		"thirdType",
 		["data", "type", [
 			"First type" => ["ref" => "FirstType"],
 			"Second type" => ["ref" => "SecondType"],
