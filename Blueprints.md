@@ -1,4 +1,4 @@
-* [Back]()
+* [Back](/)
 * [Introduction](#introduction)
 * [Providing the blueprint](#providing-the-blueprint)
 * [Overwriting blueprints dynamically](#overwriting-blueprints-dynamically)
