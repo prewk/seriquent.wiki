@@ -19,7 +19,7 @@ If you have a model `Foo` with columns `id`, `name`, `something_else`, `bar_id` 
 
 `["name", "something_else", "bar"]`
 
-* Don't specify the primary key*
+* Don't specify the primary key[*](#non-deserializing-entities)
 * `name` is a property whose value will be saved
 * `something_else` is a property whose value will be saved
 * `bar` is a relation, provided by the model's `bar()` method, use that instead of specifying the foreign key `bar_id`
