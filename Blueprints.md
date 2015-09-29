@@ -110,7 +110,8 @@ public static function getBlueprint() {
 		"some_value",
 		"other_models",
 		["data", [
-			"foo.bar.ref_to_other" => "OtherModel",			]],
+			"foo.bar.ref_to_other" => "OtherModel",
+		]],
 	];}
 ````
 
