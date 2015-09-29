@@ -2,4 +2,4 @@
 
 * Serialization
 * Deserialization
-* Blueprints
+* [Blueprints](Blueprints)

@@ -1,16 +1,15 @@
-# Seriquent blueprints
-
-* Introduction
-* Providing the blueprint
-* Overwriting blueprints dynamically
-* Relations in arrays
-    * Deeper keys
-    * Regular expression matching
-    * Conditions
-* Advanced techniques
-    * Non-deserializing entities
-    * Skipping entities
-    * Dynamic blueprints
+* [Back]()
+* [Introduction](#introduction)
+* [Providing the blueprint](#providing-the-blueprint)
+* [Overwriting blueprints dynamically](#overwriting-blueprints-dynamically)
+* [Relations in arrays](#relations-in-arrays)
+    * [Deeper keys](#deeper-keys)
+    * [Regular expression matching](#regular-expression-matching)
+    * [Conditions](#conditions)
+* [Advanced techniques](#advanced-techniques)
+    * [Non-deserializing entities](#non-deserializing-entities)
+    * [Skipping entities](#skipping-entities)
+    * [Dynamic blueprints](#dynamic-blueprints)
 
 ## Introduction
 
