@@ -1,5 +1,5 @@
 * [Back](Home)
-* Streaming input
+* [Streaming input](#streaming-input)
 
 # Streaming input
 
