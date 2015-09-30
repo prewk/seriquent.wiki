@@ -11,7 +11,7 @@
     * [Skipping entities](#skipping-entities)
     * [Dynamic blueprints](#dynamic-blueprints)
 
-## Introduction
+# Introduction
 
 The blueprint is an array naming the _properties_ and _relations_ you want to (de)serialize on a model.
 
@@ -24,16 +24,17 @@ If you have a model `Foo` with columns `id`, `name`, `something_else`, `bar_id` 
 * `something_else` is a property whose value will be saved
 * `bar` is a relation, provided by the model's `bar()` method, use that instead of specifying the foreign key `bar_id`
 
-## Providing the blueprint
+# Providing the blueprint
 
 A model's blueprints are normally provided via a public static method `getBlueprint` on your Eloquent model, like so:
 
 ````php
 public static function getBlueprint() {
-	return ["foo", "bars"];}
+	return ["foo", "bars"];
+}
 ````
 
-## Overwriting blueprints dynamically
+# Overwriting blueprints dynamically
 
 Sometimes it's useful switching blueprints for one or more models before running the (de)serialization. This can be done by providing the blueprints via an associative array (keys = FQCN) when constructing `Seriquent`:
 
@@ -44,13 +45,14 @@ $seriquent = new Seriquent(app(), [
 ]);
 ````
 
-## Relations in arrays
+# Relations in arrays
 
 Say you have a JSON column `data`, cast to an array like this in your model:
 
 ````php
 class MyModel {
-	protected $casts = ["data"];}
+	protected $casts = ["data"];
+}
 ````
 
 Within that array, you have references to another model `OtherModel`. The database rows look like this:
@@ -77,19 +79,22 @@ class MyModel {
 			["data", [
 				"ref_to_other" => "OtherModel",
 			]],
-		];	}
+		];
+	}
 	
 	public function otherModel() {
-		return $this->hasOne("OtherModel");	}
+		return $this->hasOne("OtherModel");
+	}
 
-	...}
+	...
+}
 ````
 
 __NOTE: All other data in the array will be included as well, only provide the array keys you want to transform into relations.__
 
 __NOTE: You need to also have a relation to the referenced model (like `other_models()` above), otherwise the referenced entity may not be traversed by the serializer__
 
-### Deeper keys
+## Deeper keys
 
 Is your relation buried deeper in the array?
 
@@ -112,10 +117,11 @@ public static function getBlueprint() {
 		["data", [
 			"foo.bar.ref_to_other" => "OtherModel",
 		]],
-	];}
+	];
+}
 ````
 
-### Regular expression matching
+## Regular expression matching
 
 Does the path to your relation vary?
 
@@ -143,7 +149,8 @@ public static function getBlueprint() {
 		"otherModels",
 		["data", [
 			"/other_ids\\.\\d+/" => "OtherModel",		]],
-	];}
+	];
+}
 ````
 
 * Surround the key with `/` to indicate it's a regexp
@@ -152,7 +159,7 @@ public static function getBlueprint() {
 * Laravels `array_dot()` is used to create the keys ([http://laravel.com/docs/5.1/helpers#method-array-dot](http://laravel.com/docs/5.1/helpers#method-array-dot))
 
 
-### Conditions
+## Conditions
 
 Do you have a bunch of different references depending on the value of another field?
 
@@ -191,7 +198,8 @@ public static function getBlueprint() {
 			"Second type" => ["ref" => "SecondType"],
 			"Third type" => ["ref" => "ThirdType"],
 		]],
-	];}
+	];
+}
 ````
 
 * Index 0: Data field (as before)
@@ -199,9 +207,9 @@ public static function getBlueprint() {
 * Index 2: Array of cases to match against the given field's value, pointing to the same associative rule arrays as in previous examples
 * There is no `default` case support at the moment
 
-## Advanced techniques
+# Advanced techniques
 
-### Non-deserializing entities
+## Non-deserializing entities
 
 If you include the primary key name in the blueprint array, the serializer will copy the primary key from the database and hard-code it into your serialization.
 
@@ -209,7 +217,8 @@ The deserializer will not deserialize this entity, it will only bind the primary
 
 ````
 public static function getBlueprint() {
-	return ["id", "foo", "bar"];}
+	return ["id", "foo", "bar"];
+}
 ````
 
 ````
@@ -220,21 +229,24 @@ public static function getBlueprint() {
 			id: 123, // Will not create a new entity in the database
 			"@id": "@5",
 			"foo": "Lorem",
-			"bar": "Ipsum"		}
+			"bar": "Ipsum"
+		}
 	]
 	...
 	"OtherModel": [
 		{
 			"@id": "@11",
-			"test_id": "@5", // Will become 123		}
-	]}
+			"test_id": "@5", // Will become 123
+		}
+	]
+}
 ````
 
-### Skipping entities
+## Skipping entities
 
 Returning `false` instead of an array will cause the (de)serializer to skip the entity entirely. __Caution:__ This may cause problems with references to that entity.
 
-### Dynamic blueprints
+## Dynamic blueprints
 
 Some parameters are provided to the `getBlueprint` method that might be useful, especially when overwriting blueprints at runtime and providing callables. Method signature:
 
