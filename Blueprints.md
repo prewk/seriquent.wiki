@@ -39,7 +39,14 @@ public static function getBlueprint() {
 Sometimes it's useful switching blueprints for one or more models before running the (de)serialization. This can be done by providing the blueprints via an associative array (keys = FQCN) when constructing `Seriquent`:
 
 ````php
-$seriquent = new Seriquent(app(), [
+$seriquent = Seriquent::make();
+
+$seriquent->serialize($model, [
+	'MyApp\Models\Foo' => ["bars"],
+	'MyApp\Models\Bar' => ["foo", "bazs"],
+]);
+
+$seriquent->deserialize($model, [
 	'MyApp\Models\Foo' => ["bars"],
 	'MyApp\Models\Bar' => ["foo", "bazs"],
 ]);

@@ -1,5 +1,5 @@
 # Index
 
-* Serialization
+* [Serialization](Serialization)
 * [Deserialization](Deserialization)
 * [Blueprints](Blueprints)
